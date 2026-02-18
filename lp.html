@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>mitate - あいまいを、チームで育てます。</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans JP', 'Inter', sans-serif;
+      background: #f1eee7;
+    }
+
+    /* ===== Header ===== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: #0171ba;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+      height: 65px;
+      display: flex;
+      align-items: center;
+      padding: 0 32px;
+      justify-content: space-between;
+    }
+
+    .header-logo {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      color: white;
+      letter-spacing: -0.45px;
+      text-decoration: none;
+    }
+
+    .header-nav {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .header-nav a {
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      font-weight: 500;
+      font-size: 14px;
+      color: white;
+      text-decoration: none;
+      letter-spacing: -0.15px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .btn-login {
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      font-weight: 500;
+      font-size: 14px;
+      color: white;
+      background: none;
+      border: none;
+      cursor: pointer;
+      letter-spacing: -0.15px;
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+
+    .btn-primary-sm {
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      font-weight: 500;
+      font-size: 14px;
+      color: white;
+      background: #c24b1c;
+      border: none;
+      cursor: pointer;
+      letter-spacing: -0.15px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+    }
+
+    /* ===== Hero Section ===== */
+    .hero {
+      background: #0171ba;
+      min-height: 601px;
+      padding-top: 65px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-blur-1 {
+      position: absolute;
+      width: 384px;
+      height: 384px;
+      background: rgba(190, 219, 255, 0.3);
+      border-radius: 50%;
+      top: 0;
+      left: 321.75px;
+      filter: blur(64px);
+      pointer-events: none;
+    }
+
+    .hero-blur-2 {
+      position: absolute;
+      width: 384px;
+      height: 384px;
+      background: rgba(233, 212, 255, 0.3);
+      border-radius: 50%;
+      top: 310px;
+      left: 581.25px;
+      filter: blur(64px);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      min-height: 536px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-text {
+      flex: 0 0 auto;
+      width: 720px;
+      padding-right: 40px;
+    }
+
+    .hero-heading {
+      color: white;
+      margin-bottom: 24px;
+    }
+
+    .hero-heading .logo-word {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 700;
+      font-size: 61px;
+      letter-spacing: -2px;
+      line-height: 30px;
+      display: inline;
+    }
+
+    .hero-heading .ja-text {
+      font-family: 'YuGothic', 'Yu Gothic', 'Noto Sans JP', sans-serif;
+      font-weight: bold;
+      font-size: 56px;
+      line-height: 68px;
+      letter-spacing: 0.07px;
+      display: block;
+      margin-top: 16px;
+    }
+
+    .hero-desc {
+      color: white;
+      font-size: 16px;
+      line-height: 28px;
+      margin-bottom: 32px;
+    }
+
+    .hero-desc strong {
+      font-weight: 700;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #c24b1c;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 0 20px;
+      height: 48px;
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      font-weight: 500;
+      font-size: 16px;
+      cursor: pointer;
+      letter-spacing: -0.31px;
+      white-space: nowrap;
+    }
+
+    .btn-primary svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .btn-secondary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: white;
+      color: #0a0a0a;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      border-radius: 8px;
+      padding: 0 20px;
+      height: 48px;
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      font-weight: 500;
+      font-size: 16px;
+      cursor: pointer;
+      letter-spacing: -0.31px;
+      white-space: nowrap;
+    }
+
+    .hero-image-wrap {
+      width: 460px;
+      flex-shrink: 0;
+      position: relative;
+      transform: translateX(135px);
+    }
+
+    .hero-card {
+      background: white;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      border-radius: 16px;
+      box-shadow: 0px 25px 50px 0px rgba(0, 0, 0, 0.25);
+      padding: 9px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-card img.main-screenshot {
+      width: 100%;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .hero-card-sub {
+      position: absolute;
+      width: 197px;
+      left: -98px;
+      bottom: 20px;
+    }
+
+    /* 呼吸: ごくわずかに縦に伸縮するだけ */
+    #catImg {
+      width: 100%;
+      display: block;
+      transform-origin: bottom center;
+      animation: catBreathe 4.2s ease-in-out infinite;
+    }
+
+    @keyframes catBreathe {
+      0%, 100% { transform: scaleY(1);     }
+      45%      { transform: scaleY(1.008); }
+    }
+
+    /* JS でたまに付け外しするクラス */
+    .cat-settle {
+      animation: catSettle 1.4s ease-in-out forwards !important;
+    }
+    @keyframes catSettle {
+      0%   { transform: rotate(0deg)    translateX(0px);  }
+      25%  { transform: rotate(-0.8deg) translateX(-1.5px); }
+      60%  { transform: rotate(0.4deg)  translateX(0.5px);  }
+      100% { transform: rotate(0deg)    translateX(0px);  }
+    }
+
+    .cat-twitch {
+      animation: catTwitch 0.45s ease-out forwards !important;
+    }
+    @keyframes catTwitch {
+      0%   { transform: rotate(0deg);    }
+      20%  { transform: rotate(-2deg);   }
+      45%  { transform: rotate(1deg);    }
+      70%  { transform: rotate(-0.5deg); }
+      100% { transform: rotate(0deg);    }
+    }
+
+
+    /* ===== About Section ===== */
+    .about {
+      background: #faf7f3;
+      padding: 128px 195.5px 80px;
+    }
+
+    .about-label {
+      font-family: 'Baskerville', 'Georgia', serif;
+      font-weight: 600;
+      font-size: 32px;
+      color: #df7547;
+      text-align: center;
+      letter-spacing: -0.45px;
+      line-height: 30px;
+      margin-bottom: 63px;
+    }
+
+    .about-heading {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      justify-content: flex-start;
+      margin-bottom: 64px;
+      color: #0a75bd;
+      line-height: 30px;
+      text-align: center;
+    }
+
+    .about-heading .logo-word {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 700;
+      font-size: 60px;
+      letter-spacing: -2px;
+    }
+
+    .about-heading .ja-text {
+      font-family: 'YuGothic', 'Yu Gothic', 'Noto Sans JP', sans-serif;
+      font-size: 48px;
+    }
+
+    .about-body {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 700;
+      font-size: 24px;
+      line-height: 48px;
+      color: #364153;
+      letter-spacing: -0.44px;
+      max-width: 886px;
+    }
+
+    .about-body p {
+      margin-bottom: 0;
+    }
+
+    /* ===== CTA Section ===== */
+    .cta-section {
+      background: #f1eee7;
+      padding: 80px 193px;
+    }
+
+    /* カードと猫をまとめるラッパー */
+    .cta-wrapper {
+      position: relative;
+      padding-top: 60px; /* 猫が上に出る分の余白 */
+    }
+
+    /* 猫: カードの上辺に座らせる */
+    .cta-cat {
+      position: absolute;
+      top: 0;
+      right: 12%;
+      width: 150px;
+      height: auto;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .cta-card {
+      background: #0171ba;
+      border-radius: 16px;
+      padding: 0;
+      min-height: 310px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cta-blur-1 {
+      position: absolute;
+      width: 384px;
+      height: 384px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      top: -74px;
+      left: 0;
+      filter: blur(64px);
+      pointer-events: none;
+    }
+
+    .cta-blur-2 {
+      position: absolute;
+      width: 384px;
+      height: 384px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      top: 134px;
+      right: -100px;
+      filter: blur(64px);
+      pointer-events: none;
+    }
+
+
+    .cta-inner {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 60px 32px;
+      width: 100%;
+    }
+
+    .cta-heading {
+      display: flex;
+      gap: 3px;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      letter-spacing: -0.45px;
+      line-height: 30px;
+      margin-bottom: 24px;
+    }
+
+    .cta-heading .logo-word {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 700;
+      font-size: 30px;
+    }
+
+    .cta-heading .ja-text {
+      font-family: 'YuGothic', 'Yu Gothic', 'Noto Sans JP', sans-serif;
+      font-size: 28px;
+    }
+
+    .cta-desc {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 20px;
+      line-height: 28px;
+      color: rgba(255, 255, 255, 0.9);
+      letter-spacing: 1px;
+      margin-bottom: 40px;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-primary-cta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #c24b1c;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 0 24px;
+      height: 48px;
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      font-weight: 500;
+      font-size: 16px;
+      cursor: pointer;
+      letter-spacing: -0.31px;
+      box-shadow: 0px 20px 25px 0px rgba(0,0,0,0.1), 0px 8px 10px 0px rgba(0,0,0,0.1);
+      white-space: nowrap;
+    }
+
+    .btn-secondary-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: white;
+      color: #4f4f4f;
+      border: 1px solid white;
+      border-radius: 8px;
+      padding: 0 24px;
+      height: 48px;
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      font-weight: 500;
+      font-size: 16px;
+      cursor: pointer;
+      letter-spacing: -0.31px;
+      white-space: nowrap;
+    }
+
+    /* ===== 共通 ===== */
+    .sec {
+      padding: 100px 195px;
+    }
+    .sec-white  { background: white; }
+    .sec-cream  { background: #faf7f3; }
+    .sec-blue   { background: #0171ba; }
+
+    .sec-label {
+      font-family: 'Baskerville', 'Georgia', serif;
+      font-size: 28px;
+      color: #df7547;
+      letter-spacing: -0.4px;
+      margin-bottom: 16px;
+    }
+    .sec-heading {
+      font-family: 'YuGothic', 'Yu Gothic', 'Noto Sans JP', sans-serif;
+      font-weight: bold;
+      font-size: 40px;
+      line-height: 60px;
+      color: #0a75bd;
+      letter-spacing: -0.5px;
+      margin-bottom: 24px;
+    }
+    .sec-heading-white { color: white; }
+    .sec-body {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 17px;
+      line-height: 36px;
+      color: #364153;
+    }
+    .sec-body-white { color: rgba(255,255,255,0.85); }
+
+    /* スクリーンショットプレースホルダー */
+    .ss-box {
+      background: #eef5ff;
+      border: 1.5px solid rgba(1,113,186,0.15);
+      border-radius: 12px;
+      aspect-ratio: 16/9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: #8baec8;
+      font-size: 13px;
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+    .ss-box svg { opacity: 0.4; }
+    .ss-caption {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 13px;
+      color: #a0b4c8;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    /* ===== 特徴セクション ===== */
+    .feature-row {
+      display: flex;
+      gap: 72px;
+      align-items: center;
+      margin-bottom: 96px;
+    }
+    .feature-row:last-of-type { margin-bottom: 0; }
+    .feature-row-text { flex: 1; }
+    .feature-row-img  { flex: 1; flex-shrink: 0; }
+
+    .feature-tag {
+      display: inline-block;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: #0171ba;
+      background: rgba(1,113,186,0.08);
+      border-radius: 99px;
+      padding: 4px 14px;
+      margin-bottom: 20px;
+      letter-spacing: 0.04em;
+    }
+    .feature-heading {
+      font-family: 'YuGothic', 'Yu Gothic', 'Noto Sans JP', sans-serif;
+      font-weight: bold;
+      font-size: 32px;
+      line-height: 52px;
+      color: #0a75bd;
+      letter-spacing: -0.4px;
+      margin-bottom: 20px;
+    }
+
+    .sub-box {
+      background: #f5f0e8;
+      border-radius: 16px;
+      padding: 48px 56px;
+      margin-top: 80px;
+    }
+
+    /* ===== なぜ膨らむのか ===== */
+    .ambiguity-wrap {
+      display: flex;
+      gap: 12px;
+      align-items: flex-end;
+      margin-top: 48px;
+      height: 160px;
+    }
+    .amb-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+    .amb-bar-outer {
+      width: 100%;
+      background: rgba(1,113,186,0.1);
+      border-radius: 8px;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+    }
+    .amb-bar-inner {
+      width: 100%;
+      background: #0171ba;
+      border-radius: 8px;
+      transition: height 0.4s ease;
+    }
+    .amb-lv {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 13px;
+      color: #364153;
+      text-align: center;
+    }
+
+    /* ===== 3つの特徴 ===== */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 56px;
+    }
+    .f-card {
+      background: rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 40px 32px;
+    }
+    .f-card-num {
+      font-family: 'Baskerville', 'Georgia', serif;
+      font-size: 48px;
+      color: rgba(255,255,255,0.35);
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+    .f-card-heading {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 700;
+      font-size: 19px;
+      color: white;
+      margin-bottom: 14px;
+      line-height: 32px;
+    }
+    .f-card-body {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 15px;
+      line-height: 28px;
+      color: rgba(255,255,255,0.78);
+      margin-bottom: 24px;
+    }
+
+    /* ===== 使い方 ===== */
+    .steps {
+      margin-top: 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 64px;
+    }
+    .step {
+      display: flex;
+      gap: 40px;
+      align-items: flex-start;
+    }
+    .step-num {
+      flex-shrink: 0;
+      width: 52px;
+      height: 52px;
+      background: #0171ba;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Baskerville', serif;
+      font-size: 22px;
+      color: white;
+      margin-top: 6px;
+    }
+    .step-body { flex: 1; }
+    .step-heading {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 700;
+      font-size: 24px;
+      color: #0a75bd;
+      margin-bottom: 12px;
+      line-height: 40px;
+    }
+    .step-text {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 16px;
+      line-height: 32px;
+      color: #364153;
+      margin-bottom: 20px;
+    }
+
+    /* ===== mitate会議 ===== */
+    .meeting-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .meeting-inner .sec-heading { text-align: center; }
+    .meeting-inner .sec-body    { text-align: left; }
+
+  </style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <a href="#" class="header-logo">mitate</a>
+  <nav class="header-nav">
+    <a href="#">特徴</a>
+    <a href="#">使い方</a>
+    <a href="#">ドキュメント</a>
+  </nav>
+  <div class="header-actions">
+    <button class="btn-login">ログイン</button>
+    <button class="btn-primary-sm">無料で始める</button>
+  </div>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-blur-1"></div>
+  <div class="hero-blur-2"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-heading">
+        <span class="ja-text">ひとりの見積もりから、<br>みんなの見立てへ</span>
+      </div>
+      <p class="hero-desc">
+        要件定義が終わってから見積もりを出すのではなく、<br>
+        毎週少しずつ要件を明確にしながら、見積もりも一緒に更新していく。<br>
+        <strong>mitate</strong> は、このサイクルを習慣化するためのツールです。
+      </p>
+      <div class="hero-buttons">
+        <button class="btn-primary">
+          無料で始める
+          <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button class="btn-secondary">デモを見る</button>
+      </div>
+    </div>
+    <div class="hero-image-wrap">
+      <div class="hero-card">
+        <img class="main-screenshot" src="assets/mitatescreenshot.png" alt="mitateのスクリーンショット">
+      </div>
+      <div class="hero-card-sub">
+        <img id="catImg" src="assets/mitateneko_1.png" alt="">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About Section -->
+<section class="about">
+  <p class="about-label">About</p>
+  <div>
+    <div class="about-heading">
+      <span class="logo-word">mitate</span>
+      <span class="ja-text">を作った理由</span>
+    </div>
+    <div class="about-body">
+      <p>従来は、要件定義を完成させてから見積もりを算出していました。</p>
+      <p>しかしこの進め方では、要件定義と見積もりの作業が分断されてしまいます。</p>
+      <p>&nbsp;</p>
+      <p>職種ごとに計算方法が異なるため、合算すると想定以上に膨らんでしまうこともある。顧客は見積もりを見て初めて全体のボリュームを認識し、手前で丁寧に検討した内容を、今度は工数の観点から削っていくことになる。</p>
+      <p>&nbsp;</p>
+      <p>結果として、サービスデザインや要件定義で積み上げた検討が、別の物差しで再編集されてしまうのです。</p>
+      <p>&nbsp;</p>
+      <p>けれど、よく考えてみると、要件を完全に詰め切らなければ工数が一切出せないわけではありません。</p>
+      <p>要件定義を進めながら足し引きすることもできるし、見積もりを考えることで、要件の抜け漏れに気づくこともあります。</p>
+      <p>&nbsp;</p>
+      <p>mitateを用いて「筋のいい見立て」をしていく。</p>
+      <p>それは、要件定義と見積もりを分けずに扱い、安定したプロジェクト運営につなげるための試みです。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 特徴: 同時進行 ===== -->
+<section class="sec sec-white" id="features">
+  <p class="sec-label">特徴</p>
+
+  <div class="feature-row">
+    <div class="feature-row-text">
+      <span class="feature-tag">要件定義 × 見積もり</span>
+      <h2 class="feature-heading">要件定義と見積もりは、<br>同時進行で</h2>
+      <p class="sec-body">
+        従来のやり方では、要件定義を完成させてから見積もりを出していました。<br>
+        しかし実際には、要件を詰めていく過程で工数感も見えてきますし、<br>
+        見積もりを考えることで要件の抜け漏れに気づくこともあります。
+      </p>
+      <br>
+      <p class="sec-body">
+        mitate では、要件定義書と見積もりを同じ画面で同時に編集します。<br>
+        「正確に見積もれるかどうか」が要件定義の完成度へのフィードバックになり、<br>
+        要件があいまいなまま終わったり不要に長引いたりすることを防げます。
+      </p>
+    </div>
+    <div class="feature-row-img">
+      <div class="ss-box">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="2" y="6" width="28" height="20" rx="3" stroke="#0171ba" stroke-width="1.5"/><line x1="16" y1="6" x2="16" y2="26" stroke="#0171ba" stroke-width="1.5"/></svg>
+        左右分割画面
+      </div>
+      <p class="ss-caption">左に要件定義、右に見積もり</p>
+    </div>
+  </div>
+
+  <div class="sub-box">
+    <span class="feature-tag">設計思想</span>
+    <h3 class="feature-heading">画面ではなく、機能で考える</h3>
+    <div class="feature-row" style="margin-bottom:0; gap:56px;">
+      <div class="feature-row-text">
+        <p class="sec-body">
+          見積もりを「ログイン画面」「一覧画面」のように画面単位で考えていませんか？<br>
+          mitate では「ログイン機能」「検索機能」のように、機能を単位として要件を整理します。
+        </p>
+        <br>
+        <p class="sec-body">
+          機能単位で整理することで、一つの機能に対するデザイン・フロントエンド・バックエンドなど、複数の観点からの見積もりをまとめて確認できます。<br>
+          「この機能、デザインは見積もってあるけどAPIはどうなってる？」がすぐにわかります。
+        </p>
+        <br>
+        <p class="sec-body">
+          また、他の職種が何を考慮して見積もっているのかを確認できるため、職種を超えた気づきが生まれます。チームメンバーがお互いの視点を学び合う場にもなります。
+        </p>
+        <br>
+        <p class="sec-body">
+          同じ機能が複数の画面で使われる場合は、見積もりアイテムに「A画面」「B画面」を追加すればOK。機能ごとに要件の完成度を管理できるため、どの機能の仕様があいまいなのかも一目でわかります。
+        </p>
+      </div>
+      <div class="feature-row-img">
+        <div class="ss-box">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="2" y="4" width="28" height="24" rx="3" stroke="#0171ba" stroke-width="1.5"/><line x1="2" y1="11" x2="30" y2="11" stroke="#0171ba" stroke-width="1.5"/><line x1="10" y1="11" x2="10" y2="28" stroke="#0171ba" stroke-width="1.5"/></svg>
+          機能単位の見積もり表
+        </div>
+        <p class="ss-caption">バックエンド・フロントエンド・デザインが並ぶ</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== なぜ見積もりは膨らむのか ===== -->
+<section class="sec sec-cream">
+  <div style="max-width:800px;">
+    <p class="sec-label">仕組み</p>
+    <h2 class="sec-heading">なぜ見積もりは膨らむのか</h2>
+    <p class="sec-body">
+      要件があいまいなまま見積もりを出すと、不確実性を考慮して工数が大きくなります。これは見積もる側のリスクヘッジとして自然なことです。
+    </p>
+    <br>
+    <p class="sec-body">
+      mitate では、この関係を「あいまいレベル」として可視化します。あいまいレベルが高い要件は最大工数が自動的に膨らみ、要件を明確にするほど見積もりが締まっていく仕組みです。
+    </p>
+    <div class="ambiguity-wrap">
+      <div class="amb-col">
+        <div class="amb-bar-outer"><div class="amb-bar-inner" style="height:20%"></div></div>
+        <span class="amb-lv">Lv.1<br>低</span>
+      </div>
+      <div class="amb-col">
+        <div class="amb-bar-outer"><div class="amb-bar-inner" style="height:38%"></div></div>
+        <span class="amb-lv">Lv.2</span>
+      </div>
+      <div class="amb-col">
+        <div class="amb-bar-outer"><div class="amb-bar-inner" style="height:58%"></div></div>
+        <span class="amb-lv">Lv.3</span>
+      </div>
+      <div class="amb-col">
+        <div class="amb-bar-outer"><div class="amb-bar-inner" style="height:78%"></div></div>
+        <span class="amb-lv">Lv.4</span>
+      </div>
+      <div class="amb-col">
+        <div class="amb-bar-outer"><div class="amb-bar-inner" style="height:100%"></div></div>
+        <span class="amb-lv">Lv.5<br>高</span>
+      </div>
+    </div>
+    <p class="ss-caption" style="text-align:left; margin-top:12px;">あいまいレベルが高いほど最大工数の係数が大きくなる</p>
+  </div>
+</section>
+
+<!-- ===== 3つの特徴 ===== -->
+<section class="sec sec-blue" id="tokuchou">
+  <p class="sec-label" style="color:rgba(255,255,255,0.6);">3つの特徴</p>
+  <h2 class="sec-heading sec-heading-white">mitateの3つの特徴</h2>
+  <div class="features-grid">
+
+    <div class="f-card">
+      <div class="f-card-num">01</div>
+      <h3 class="f-card-heading">AIが要件定義書と<br>見積もりのドラフトを作成</h3>
+      <p class="f-card-body">
+        議事録や打ち合わせメモをペーストするだけで、AIが要件定義書と見積もりのドラフトを自動生成します。ゼロから書き始める必要がなく、ドラフトをベースに内容を詰めていけます。<br><br>
+        あらかじめ定義されたブロックリストから、AIがざっくりと見積もりを出してくれるので、たたき台を一瞬で作れます。
+      </p>
+      <div class="ss-box" style="background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.15); color:rgba(255,255,255,0.5);">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="2" y="2" width="24" height="24" rx="3" stroke="white" stroke-width="1.4" opacity="0.5"/><path d="M8 10h12M8 14h8M8 18h10" stroke="white" stroke-width="1.4" stroke-linecap="round" opacity="0.5"/></svg>
+        AIドラフト生成画面
+      </div>
+    </div>
+
+    <div class="f-card">
+      <div class="f-card-num">02</div>
+      <h3 class="f-card-heading">AIアシスタントが<br>見積もり漏れを指摘</h3>
+      <p class="f-card-body">
+        画面下部のAIアシスタントに話しかけると、要件を分析して見積もり漏れを防ぐための質問を生成します。「この要件だと〇〇の考慮が必要では？」といった質問とともに、追加すべき見積もり項目をワンクリックで追加できる形で提案してくれます。<br><br>
+        あいまいレベルの判定や要件の改善提案も依頼できます。質問はそのまま顧客への確認事項としても活用できます。
+      </p>
+      <div class="ss-box" style="background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.15); color:rgba(255,255,255,0.5);">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="11" stroke="white" stroke-width="1.4" opacity="0.5"/><path d="M10 12c0-2.2 1.8-4 4-4s4 1.8 4 4c0 1.5-.8 2.7-2 3.4V17h-4v-1.6C10.8 14.7 10 13.5 10 12z" stroke="white" stroke-width="1.4" opacity="0.5"/><circle cx="14" cy="21" r="1" fill="white" opacity="0.5"/></svg>
+        AIアシスタント画面
+      </div>
+    </div>
+
+    <div class="f-card">
+      <div class="f-card-num">03</div>
+      <h3 class="f-card-heading">アイテムパレットで<br>レゴのように組み立てる</h3>
+      <p class="f-card-body">
+        あらかじめ登録した標準化された見積もりブロック（例：API実装 0.5人日、画面実装 1人日）をパレットから選んで積み上げることで見積もりを作成します。<br><br>
+        レゴブロックを組み合わせるように、毎回ゼロから考える必要がありません。チーム内で見積もりの基準を統一できます。
+      </p>
+      <div class="ss-box" style="background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.15); color:rgba(255,255,255,0.5);">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="3" y="3" width="9" height="9" rx="2" stroke="white" stroke-width="1.4" opacity="0.5"/><rect x="16" y="3" width="9" height="9" rx="2" stroke="white" stroke-width="1.4" opacity="0.5"/><rect x="3" y="16" width="9" height="9" rx="2" stroke="white" stroke-width="1.4" opacity="0.5"/><rect x="16" y="16" width="9" height="9" rx="2" stroke="white" stroke-width="1.4" opacity="0.5"/></svg>
+        アイテムパレット
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== 使い方 ===== -->
+<section class="sec sec-white" id="howto">
+  <p class="sec-label">使い方</p>
+  <h2 class="sec-heading">mitateの使い方</h2>
+  <div class="steps">
+
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h3 class="step-heading">プロジェクトを作成する</h3>
+        <p class="step-text">サイドバーから新しいプロジェクト（案件）を作成します。顧客ごと、契約ごとにプロジェクトを分けて管理できます。</p>
+        <div class="ss-box" style="max-width:320px; aspect-ratio:auto; padding:20px; height:60px;">プロジェクトを新規作成ボタン</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h3 class="step-heading">要件を追加する</h3>
+        <p class="step-text">プロジェクト内に機能単位で要件を追加します。タイトルを入力して要件を作成しましょう。</p>
+        <div class="ss-box" style="max-width:560px;"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="2" y="4" width="24" height="20" rx="3" stroke="#0171ba" stroke-width="1.4"/><line x1="8" y1="12" x2="20" y2="12" stroke="#0171ba" stroke-width="1.4" stroke-linecap="round"/><line x1="8" y1="16" x2="16" y2="16" stroke="#0171ba" stroke-width="1.4" stroke-linecap="round"/></svg>要件一覧画面</div>
+        <p class="ss-caption" style="text-align:left;">要件一覧と「要件を追加」ボタン</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h3 class="step-heading">要件を記述し、見積もりを組み立てる</h3>
+        <p class="step-text">
+          要件詳細画面は左右に分割されています。左側で要件の内容をMarkdownで記述し、あいまいレベルを設定します。右側ではパレットから見積もりブロックを選んで積み上げ、工数を算出します。<br><br>
+          議事録があれば、AIアシストを使って要件と見積もりのドラフトを自動生成できます。ゼロから書く必要はありません。
+        </p>
+        <div class="ss-box" style="max-width:640px;"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="2" y="4" width="24" height="20" rx="3" stroke="#0171ba" stroke-width="1.4"/><line x1="14" y1="4" x2="14" y2="24" stroke="#0171ba" stroke-width="1.4"/></svg>要件詳細画面</div>
+        <p class="ss-caption" style="text-align:left;">左に要件エディタ、右に見積もりテーブル</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <h3 class="step-heading">AIアシスタントに相談し、見積もり漏れを防ぐ</h3>
+        <p class="step-text">
+          画面下部のAIアシスタントに「見積もり漏れをチェックして」と話しかけてみましょう。要件を分析して、考慮すべきポイントを質問形式で提示してくれます。提案された見積もり項目はワンクリックで追加できます。
+        </p>
+        <div class="ss-box" style="max-width:560px;"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="2" y="6" width="24" height="16" rx="3" stroke="#0171ba" stroke-width="1.4"/><path d="M8 22l4 4 4-4" stroke="#0171ba" stroke-width="1.4"/></svg>AIアシスタント</div>
+        <p class="ss-caption" style="text-align:left;">質問と見積もり項目を提案している画面</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== mitate会議 ===== -->
+<section class="sec sec-cream">
+  <div class="meeting-inner">
+    <p class="sec-label" style="text-align:center;">習慣化</p>
+    <h2 class="sec-heading" style="text-align:center;">毎週のmitate会議で、<br>アップデートを習慣に</h2>
+    <p class="sec-body">
+      週に一度、チームでmitateを見ながら要件と見積もりを確認・更新する時間を設けましょう。打ち合わせで決まったことを要件に反映し、見積もりを調整する。このサイクルを毎週繰り返すことで、要件と見積もりが少しずつ精度を増していきます。
+    </p>
+    <br>
+    <p class="sec-body">
+      mitate会議は、メンバー全員の頭の中をsyncする場でもあります。各機能の状況や認識のズレを共有し、チーム全員が同じ理解を持てるようにしましょう。
+    </p>
+    <br>
+    <p class="sec-body">
+      あいまいレベルが高い要件は、最大工数が膨らんだ状態です。顧客に対して「この部分の仕様が未確定のため、見積もりに幅があります」と説明し、決めるべきところは決めていただくよう、優先的に確認を進めていきましょう。
+    </p>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+  <div class="cta-wrapper">
+    <img class="cta-cat" src="assets/mitateneko_2.png" alt="">
+    <div class="cta-card">
+      <div class="cta-blur-1"></div>
+      <div class="cta-blur-2"></div>
+      <div class="cta-inner">
+      <div class="cta-heading">
+        <span class="logo-word">mitate</span>
+        <span class="ja-text">をはじめる</span>
+      </div>
+      <p class="cta-desc">
+        プロジェクトを選んで、最初の要件を作成してみてください。<br>
+        議事録があればペーストするだけで、AIがドラフトを生成します。
+      </p>
+      <div class="cta-buttons">
+        <button class="btn-primary-cta">
+          無料で始める
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button class="btn-secondary-cta">デモを見る</button>
+      </div>
+    </div><!-- /cta-inner -->
+    </div><!-- /cta-card -->
+  </div><!-- /cta-wrapper -->
+</section>
+
+
+
+<script>
+(function () {
+  const cat = document.querySelector('.hero-card-sub');
+
+  // 動作の種類と継続時間
+  const actions = [
+    { cls: 'cat-settle', ms: 1400 },  // 重心移動
+    { cls: 'cat-twitch',  ms: 450  },  // 頭・耳の細かい動き
+    null,  // 何もしない（静止）
+    null,
+    null,
+  ];
+
+  function next() {
+    const action = actions[Math.floor(Math.random() * actions.length)];
+    if (action) {
+      cat.classList.add(action.cls);
+      setTimeout(() => cat.classList.remove(action.cls), action.ms);
+    }
+    // 次の動作まで 3〜9 秒待つ
+    setTimeout(next, 3000 + Math.random() * 6000);
+  }
+
+  // 最初は少し待ってから開始
+  setTimeout(next, 2000 + Math.random() * 3000);
+})();
+</script>
+
+</body>
+</html>
