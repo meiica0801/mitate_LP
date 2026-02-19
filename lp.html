@@ -714,6 +714,63 @@
     .meeting-inner .sec-heading { text-align: center; }
     .meeting-inner .sec-body    { text-align: left; }
 
+    /* ===== ガイド導線 ===== */
+    .guide-section {
+      background: #111827;
+      padding: 100px 195px;
+    }
+    .guide-inner {
+      display: flex;
+      gap: 80px;
+      align-items: center;
+    }
+    .guide-text {
+      flex: 1;
+    }
+    .guide-label {
+      font-family: 'Baskerville', 'Georgia', serif;
+      font-size: 28px;
+      color: rgba(255, 255, 255, 0.35);
+      letter-spacing: -0.4px;
+      margin-bottom: 16px;
+    }
+    .guide-heading {
+      font-family: 'YuGothic', 'Yu Gothic', 'Noto Sans JP', sans-serif;
+      font-weight: bold;
+      font-size: 40px;
+      line-height: 60px;
+      color: white;
+      letter-spacing: -0.5px;
+      margin-bottom: 24px;
+    }
+    .guide-body {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 16px;
+      line-height: 32px;
+      color: rgba(255, 255, 255, 0.6);
+      margin-bottom: 40px;
+    }
+    .btn-guide {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: white;
+      color: #0a0a0a;
+      text-decoration: none;
+      border-radius: 8px;
+      padding: 0 24px;
+      height: 48px;
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      font-weight: 500;
+      font-size: 16px;
+      letter-spacing: -0.3px;
+      white-space: nowrap;
+    }
+    .guide-illust {
+      flex: 0 0 auto;
+      width: 420px;
+    }
+
   </style>
 </head>
 <body>
@@ -792,106 +849,90 @@
   </div>
 </section>
 
-<!-- ===== 特徴: 同時進行 ===== -->
+<!-- ===== 特徴 ===== -->
 <section class="sec sec-white" id="features">
   <p class="sec-label">特徴</p>
 
+  <!-- Feature 01 -->
   <div class="feature-row">
     <div class="feature-row-text">
-      <span class="feature-tag">要件定義 × 見積もり</span>
-      <h2 class="feature-heading">要件定義と見積もりは、<br>同時進行で</h2>
+      <span class="feature-tag">見積もり交渉</span>
+      <h2 class="feature-heading">「なぜ幅があるのか」を、<br>根拠として見せられる</h2>
       <p class="sec-body">
-        従来のやり方では、要件定義を完成させてから見積もりを出していました。<br>
-        しかし実際には、要件を詰めていく過程で工数感も見えてきますし、<br>
-        見積もりを考えることで要件の抜け漏れに気づくこともあります。
+        見積もりに幅があることをクライアントに伝えるとき、「まだ要件が固まっていないので」という言葉だけでは、交渉の場を主導できません。
       </p>
       <br>
       <p class="sec-body">
-        mitate では、要件定義書と見積もりを同じ画面で同時に編集します。<br>
-        「正確に見積もれるかどうか」が要件定義の完成度へのフィードバックになり、<br>
-        要件があいまいなまま終わったり不要に長引いたりすることを防げます。
+        mitate では、要件ごとに「あいまいレベル」を設定します。レベルが高いほど最大工数の係数が自動で広がる仕組みにより、「この機能の仕様が未確定なため、工数に幅があります」という説明を数値として示せます。
+      </p>
+      <br>
+      <p class="sec-body">
+        何を決めれば見積もりが締まるのかが明確になるため、交渉の場が「値引きの話し合い」から「仕様を決める場」に変わります。
       </p>
     </div>
     <div class="feature-row-img">
       <div class="ss-box">
-        <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="2" y="6" width="28" height="20" rx="3" stroke="#0171ba" stroke-width="1.5"/><line x1="16" y1="6" x2="16" y2="26" stroke="#0171ba" stroke-width="1.5"/></svg>
-        左右分割画面
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="2" y="4" width="28" height="24" rx="3" stroke="#0171ba" stroke-width="1.5"/><path d="M8 20 L12 14 L17 18 L22 10" stroke="#0171ba" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        あいまいレベルと工数の幅
       </div>
-      <p class="ss-caption">左に要件定義、右に見積もり</p>
+      <p class="ss-caption">レベルを下げるほど最大工数が収束する</p>
     </div>
   </div>
 
-  <div class="sub-box">
-    <span class="feature-tag">設計思想</span>
-    <h3 class="feature-heading">画面ではなく、機能で考える</h3>
-    <div class="feature-row" style="margin-bottom:0; gap:56px;">
-      <div class="feature-row-text">
-        <p class="sec-body">
-          見積もりを「ログイン画面」「一覧画面」のように画面単位で考えていませんか？<br>
-          mitate では「ログイン機能」「検索機能」のように、機能を単位として要件を整理します。
-        </p>
-        <br>
-        <p class="sec-body">
-          機能単位で整理することで、一つの機能に対するデザイン・フロントエンド・バックエンドなど、複数の観点からの見積もりをまとめて確認できます。<br>
-          「この機能、デザインは見積もってあるけどAPIはどうなってる？」がすぐにわかります。
-        </p>
-        <br>
-        <p class="sec-body">
-          また、他の職種が何を考慮して見積もっているのかを確認できるため、職種を超えた気づきが生まれます。チームメンバーがお互いの視点を学び合う場にもなります。
-        </p>
-        <br>
-        <p class="sec-body">
-          同じ機能が複数の画面で使われる場合は、見積もりアイテムに「A画面」「B画面」を追加すればOK。機能ごとに要件の完成度を管理できるため、どの機能の仕様があいまいなのかも一目でわかります。
-        </p>
+  <!-- Feature 02 -->
+  <div class="feature-row">
+    <div class="feature-row-text">
+      <span class="feature-tag">PDMの意思決定</span>
+      <h2 class="feature-heading">スコープを変えた瞬間、<br>工数に反映される</h2>
+      <p class="sec-body">
+        「この機能を追加したら工数はどれくらい増えるか」——従来はエンジニアに確認して見積もりが返ってくるまで、判断を保留するしかありませんでした。
+      </p>
+      <br>
+      <p class="sec-body">
+        mitate では、要件を書きながらリアルタイムで工数が変動します。機能の追加・削除・スコープの調整が即座に見積もりへ反映されるため、PDMが要件定義の場でそのまま優先順位の判断を下せます。
+      </p>
+      <br>
+      <p class="sec-body">
+        「この機能は後回しにして、代わりにこちらを優先する」という判断を、工数の根拠を持ちながら行えます。
+      </p>
+    </div>
+    <div class="feature-row-img">
+      <div class="ss-box">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="2" y="6" width="28" height="20" rx="3" stroke="#0171ba" stroke-width="1.5"/><line x1="16" y1="6" x2="16" y2="26" stroke="#0171ba" stroke-width="1.5"/><line x1="7" y1="13" x2="13" y2="13" stroke="#0171ba" stroke-width="1.5" stroke-linecap="round"/><line x1="7" y1="17" x2="13" y2="17" stroke="#0171ba" stroke-width="1.5" stroke-linecap="round"/><line x1="7" y1="21" x2="13" y2="21" stroke="#0171ba" stroke-width="1.5" stroke-linecap="round"/><rect x="19" y="11" width="8" height="4" rx="1" fill="rgba(1,113,186,0.15)" stroke="#0171ba" stroke-width="1.2"/><rect x="19" y="17" width="5" height="4" rx="1" fill="rgba(1,113,186,0.15)" stroke="#0171ba" stroke-width="1.2"/></svg>
+        要件変更→工数リアルタイム反映
       </div>
-      <div class="feature-row-img">
-        <div class="ss-box">
-          <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="2" y="4" width="28" height="24" rx="3" stroke="#0171ba" stroke-width="1.5"/><line x1="2" y1="11" x2="30" y2="11" stroke="#0171ba" stroke-width="1.5"/><line x1="10" y1="11" x2="10" y2="28" stroke="#0171ba" stroke-width="1.5"/></svg>
-          機能単位の見積もり表
-        </div>
-        <p class="ss-caption">バックエンド・フロントエンド・デザインが並ぶ</p>
-      </div>
+      <p class="ss-caption">要件の追加・変更が即座に工数へ反映される</p>
     </div>
   </div>
+
+  <!-- Feature 03 -->
+  <div class="feature-row" style="margin-bottom:0;">
+    <div class="feature-row-text">
+      <span class="feature-tag">チームの説明責任</span>
+      <h2 class="feature-heading">デザイン・フロント・バックの<br>根拠を、一画面で持つ</h2>
+      <p class="sec-body">
+        職種ごとにスプレッドシートで見積もりを出し、最後に合算する——この進め方では、なぜその工数になったのかの根拠が分散し、クライアントへの説明をひとりのPMが丸抱えすることになります。
+      </p>
+      <br>
+      <p class="sec-body">
+        mitate では、一つの機能に対してデザイン・フロントエンド・バックエンドの見積もりを横並びで管理します。「この機能のAPI実装はどれくらい見てる？」がその場で確認でき、職種間のズレを事前に発見できます。
+      </p>
+      <br>
+      <p class="sec-body">
+        合算前に全員が同じ画面を見ているため、クライアントへ提示する「総工数の根拠」をチーム全員が説明できる状態になります。
+      </p>
+    </div>
+    <div class="feature-row-img">
+      <div class="ss-box">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="2" y="4" width="28" height="24" rx="3" stroke="#0171ba" stroke-width="1.5"/><line x1="2" y1="11" x2="30" y2="11" stroke="#0171ba" stroke-width="1.5"/><line x1="10" y1="11" x2="10" y2="28" stroke="#0171ba" stroke-width="1.5"/><line x1="19" y1="11" x2="19" y2="28" stroke="#0171ba" stroke-width="1.5"/></svg>
+        職種横断の見積もり表
+      </div>
+      <p class="ss-caption">デザイン・フロントエンド・バックエンドが機能ごとに並ぶ</p>
+    </div>
+  </div>
+
 </section>
 
-<!-- ===== なぜ見積もりは膨らむのか ===== -->
-<section class="sec sec-cream">
-  <div style="max-width:800px;">
-    <p class="sec-label">仕組み</p>
-    <h2 class="sec-heading">なぜ見積もりは膨らむのか</h2>
-    <p class="sec-body">
-      要件があいまいなまま見積もりを出すと、不確実性を考慮して工数が大きくなります。これは見積もる側のリスクヘッジとして自然なことです。
-    </p>
-    <br>
-    <p class="sec-body">
-      mitate では、この関係を「あいまいレベル」として可視化します。あいまいレベルが高い要件は最大工数が自動的に膨らみ、要件を明確にするほど見積もりが締まっていく仕組みです。
-    </p>
-    <div class="ambiguity-wrap">
-      <div class="amb-col">
-        <div class="amb-bar-outer"><div class="amb-bar-inner" style="height:20%"></div></div>
-        <span class="amb-lv">Lv.1<br>低</span>
-      </div>
-      <div class="amb-col">
-        <div class="amb-bar-outer"><div class="amb-bar-inner" style="height:38%"></div></div>
-        <span class="amb-lv">Lv.2</span>
-      </div>
-      <div class="amb-col">
-        <div class="amb-bar-outer"><div class="amb-bar-inner" style="height:58%"></div></div>
-        <span class="amb-lv">Lv.3</span>
-      </div>
-      <div class="amb-col">
-        <div class="amb-bar-outer"><div class="amb-bar-inner" style="height:78%"></div></div>
-        <span class="amb-lv">Lv.4</span>
-      </div>
-      <div class="amb-col">
-        <div class="amb-bar-outer"><div class="amb-bar-inner" style="height:100%"></div></div>
-        <span class="amb-lv">Lv.5<br>高</span>
-      </div>
-    </div>
-    <p class="ss-caption" style="text-align:left; margin-top:12px;">あいまいレベルが高いほど最大工数の係数が大きくなる</p>
-  </div>
-</section>
 
 <!-- ===== 3つの特徴 ===== -->
 <section class="sec sec-blue" id="tokuchou">
@@ -935,59 +976,6 @@
       <div class="ss-box" style="background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.15); color:rgba(255,255,255,0.5);">
         <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="3" y="3" width="9" height="9" rx="2" stroke="white" stroke-width="1.4" opacity="0.5"/><rect x="16" y="3" width="9" height="9" rx="2" stroke="white" stroke-width="1.4" opacity="0.5"/><rect x="3" y="16" width="9" height="9" rx="2" stroke="white" stroke-width="1.4" opacity="0.5"/><rect x="16" y="16" width="9" height="9" rx="2" stroke="white" stroke-width="1.4" opacity="0.5"/></svg>
         アイテムパレット
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- ===== 使い方 ===== -->
-<section class="sec sec-white" id="howto">
-  <p class="sec-label">使い方</p>
-  <h2 class="sec-heading">mitateの使い方</h2>
-  <div class="steps">
-
-    <div class="step">
-      <div class="step-num">1</div>
-      <div class="step-body">
-        <h3 class="step-heading">プロジェクトを作成する</h3>
-        <p class="step-text">サイドバーから新しいプロジェクト（案件）を作成します。顧客ごと、契約ごとにプロジェクトを分けて管理できます。</p>
-        <div class="ss-box" style="max-width:320px; aspect-ratio:auto; padding:20px; height:60px;">プロジェクトを新規作成ボタン</div>
-      </div>
-    </div>
-
-    <div class="step">
-      <div class="step-num">2</div>
-      <div class="step-body">
-        <h3 class="step-heading">要件を追加する</h3>
-        <p class="step-text">プロジェクト内に機能単位で要件を追加します。タイトルを入力して要件を作成しましょう。</p>
-        <div class="ss-box" style="max-width:560px;"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="2" y="4" width="24" height="20" rx="3" stroke="#0171ba" stroke-width="1.4"/><line x1="8" y1="12" x2="20" y2="12" stroke="#0171ba" stroke-width="1.4" stroke-linecap="round"/><line x1="8" y1="16" x2="16" y2="16" stroke="#0171ba" stroke-width="1.4" stroke-linecap="round"/></svg>要件一覧画面</div>
-        <p class="ss-caption" style="text-align:left;">要件一覧と「要件を追加」ボタン</p>
-      </div>
-    </div>
-
-    <div class="step">
-      <div class="step-num">3</div>
-      <div class="step-body">
-        <h3 class="step-heading">要件を記述し、見積もりを組み立てる</h3>
-        <p class="step-text">
-          要件詳細画面は左右に分割されています。左側で要件の内容をMarkdownで記述し、あいまいレベルを設定します。右側ではパレットから見積もりブロックを選んで積み上げ、工数を算出します。<br><br>
-          議事録があれば、AIアシストを使って要件と見積もりのドラフトを自動生成できます。ゼロから書く必要はありません。
-        </p>
-        <div class="ss-box" style="max-width:640px;"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="2" y="4" width="24" height="20" rx="3" stroke="#0171ba" stroke-width="1.4"/><line x1="14" y1="4" x2="14" y2="24" stroke="#0171ba" stroke-width="1.4"/></svg>要件詳細画面</div>
-        <p class="ss-caption" style="text-align:left;">左に要件エディタ、右に見積もりテーブル</p>
-      </div>
-    </div>
-
-    <div class="step">
-      <div class="step-num">4</div>
-      <div class="step-body">
-        <h3 class="step-heading">AIアシスタントに相談し、見積もり漏れを防ぐ</h3>
-        <p class="step-text">
-          画面下部のAIアシスタントに「見積もり漏れをチェックして」と話しかけてみましょう。要件を分析して、考慮すべきポイントを質問形式で提示してくれます。提案された見積もり項目はワンクリックで追加できます。
-        </p>
-        <div class="ss-box" style="max-width:560px;"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="2" y="6" width="24" height="16" rx="3" stroke="#0171ba" stroke-width="1.4"/><path d="M8 22l4 4 4-4" stroke="#0171ba" stroke-width="1.4"/></svg>AIアシスタント</div>
-        <p class="ss-caption" style="text-align:left;">質問と見積もり項目を提案している画面</p>
       </div>
     </div>
 
@@ -1043,7 +1031,128 @@
   </div><!-- /cta-wrapper -->
 </section>
 
+<!-- ===== 使い方 ===== -->
+<section class="sec sec-white" id="howto">
+  <p class="sec-label">使い方</p>
+  <h2 class="sec-heading">mitateの使い方</h2>
+  <div class="steps">
 
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h3 class="step-heading">プロジェクトを作成する</h3>
+        <p class="step-text">サイドバーから新しいプロジェクト（案件）を作成します。顧客ごと、契約ごとにプロジェクトを分けて管理できます。</p>
+        <div class="ss-box" style="max-width:320px; aspect-ratio:auto; padding:20px; height:60px;">プロジェクトを新規作成ボタン</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h3 class="step-heading">要件を追加する</h3>
+        <p class="step-text">プロジェクト内に機能単位で要件を追加します。タイトルを入力して要件を作成しましょう。</p>
+        <div class="ss-box" style="max-width:560px;"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="2" y="4" width="24" height="20" rx="3" stroke="#0171ba" stroke-width="1.4"/><line x1="8" y1="12" x2="20" y2="12" stroke="#0171ba" stroke-width="1.4" stroke-linecap="round"/><line x1="8" y1="16" x2="16" y2="16" stroke="#0171ba" stroke-width="1.4" stroke-linecap="round"/></svg>要件一覧画面</div>
+        <p class="ss-caption" style="text-align:left;">要件一覧と「要件を追加」ボタン</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h3 class="step-heading">要件を記述し、見積もりを組み立てる</h3>
+        <p class="step-text">
+          要件詳細画面は左右に分割されています。左側で要件の内容をMarkdownで記述し、あいまいレベルを設定します。右側ではパレットから見積もりブロックを選んで積み上げ、工数を算出します。<br><br>
+          議事録があれば、AIアシストを使って要件と見積もりのドラフトを自動生成できます。ゼロから書く必要はありません。
+        </p>
+        <div class="ss-box" style="max-width:640px;"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="2" y="4" width="24" height="20" rx="3" stroke="#0171ba" stroke-width="1.4"/><line x1="14" y1="4" x2="14" y2="24" stroke="#0171ba" stroke-width="1.4"/></svg>要件詳細画面</div>
+        <p class="ss-caption" style="text-align:left;">左に要件エディタ、右に見積もりテーブル</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <h3 class="step-heading">AIアシスタントに相談し、見積もり漏れを防ぐ</h3>
+        <p class="step-text">
+          画面下部のAIアシスタントに「見積もり漏れをチェックして」と話しかけてみましょう。要件を分析して、考慮すべきポイントを質問形式で提示してくれます。提案された見積もり項目はワンクリックで追加できます。
+        </p>
+        <div class="ss-box" style="max-width:560px;"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="2" y="6" width="24" height="16" rx="3" stroke="#0171ba" stroke-width="1.4"/><path d="M8 22l4 4 4-4" stroke="#0171ba" stroke-width="1.4"/></svg>AIアシスタント</div>
+        <p class="ss-caption" style="text-align:left;">質問と見積もり項目を提案している画面</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== ガイド導線 ===== -->
+<section class="guide-section">
+  <div class="guide-inner">
+    <div class="guide-text">
+      <p class="guide-label">Document</p>
+      <h2 class="guide-heading">mitateの使い方<br>まるわかりガイド</h2>
+      <p class="guide-body">
+        プロジェクトの作成から、AIアシスタントの活用法まで。<br>
+        機能の詳細な使い方と、チームへの導入ステップを<br>
+        一冊のガイドにまとめました。
+      </p>
+      <a href="#" class="btn-guide">
+        ガイドを読む
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="#0a0a0a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+    <div class="guide-illust">
+      <svg width="420" height="340" viewBox="0 0 420 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Shadow -->
+        <ellipse cx="212" cy="330" rx="140" ry="10" fill="rgba(255,255,255,0.06)"/>
+
+        <!-- Back document -->
+        <rect x="82" y="38" width="284" height="268" rx="12" fill="#162032" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+        <rect x="82" y="38" width="284" height="68" rx="12" fill="#0a5a8f" opacity="0.6"/>
+        <rect x="82" y="90" width="284" height="16" fill="#0a5a8f" opacity="0.6"/>
+
+        <!-- Main document -->
+        <rect x="58" y="18" width="284" height="268" rx="12" fill="white"/>
+
+        <!-- Blue header -->
+        <rect x="58" y="18" width="284" height="68" rx="12" fill="#0171ba"/>
+        <rect x="58" y="70" width="284" height="16" fill="#0171ba"/>
+
+        <!-- Header content -->
+        <rect x="82" y="36" width="52" height="5" rx="2.5" fill="rgba(255,255,255,0.38)"/>
+        <rect x="82" y="49" width="152" height="9" rx="4.5" fill="rgba(255,255,255,0.95)"/>
+        <rect x="82" y="67" width="92" height="7" rx="3.5" fill="rgba(255,255,255,0.5)"/>
+
+        <!-- Orange bookmark -->
+        <path d="M316 18 L332 18 L332 70 L324 62 L316 70 Z" fill="#df7547"/>
+
+        <!-- Section row 01 -->
+        <rect x="82" y="106" width="20" height="20" rx="10" fill="rgba(1,113,186,0.12)"/>
+        <rect x="87" y="111" width="10" height="10" rx="5" fill="#0171ba" opacity="0.7"/>
+        <rect x="114" y="108" width="80" height="7" rx="3.5" fill="#1e293b"/>
+        <rect x="114" y="122" width="148" height="5" rx="2.5" fill="#c5d3de"/>
+        <rect x="114" y="134" width="116" height="5" rx="2.5" fill="#c5d3de"/>
+        <line x1="78" y1="156" x2="322" y2="156" stroke="rgba(0,0,0,0.06)" stroke-width="1"/>
+
+        <!-- Section row 02 -->
+        <rect x="82" y="172" width="20" height="20" rx="10" fill="rgba(223,117,71,0.12)"/>
+        <rect x="87" y="177" width="10" height="10" rx="5" fill="#df7547" opacity="0.7"/>
+        <rect x="114" y="174" width="100" height="7" rx="3.5" fill="#1e293b"/>
+        <rect x="114" y="188" width="156" height="5" rx="2.5" fill="#c5d3de"/>
+        <rect x="114" y="200" width="120" height="5" rx="2.5" fill="#c5d3de"/>
+        <line x1="78" y1="222" x2="322" y2="222" stroke="rgba(0,0,0,0.06)" stroke-width="1"/>
+
+        <!-- Section row 03 -->
+        <rect x="82" y="238" width="20" height="20" rx="10" fill="rgba(1,113,186,0.12)"/>
+        <rect x="87" y="243" width="10" height="10" rx="5" fill="#0171ba" opacity="0.7"/>
+        <rect x="114" y="240" width="112" height="7" rx="3.5" fill="#1e293b"/>
+        <rect x="114" y="254" width="140" height="5" rx="2.5" fill="#c5d3de"/>
+        <rect x="114" y="266" width="104" height="5" rx="2.5" fill="#c5d3de"/>
+      </svg>
+    </div>
+  </div>
+</section>
 
 <script>
 (function () {
